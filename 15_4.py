@@ -105,7 +105,7 @@ def select_child(node, c_puct=1.0):
 
     for action, child in node.children.items():
         U = c_puct * child.P * np.sqrt(node.N + 1) / (child.N + 1)
-        score = child.Q + U
+        score = -child.Q + U
 
         if score > best_score:
             best_score = score
